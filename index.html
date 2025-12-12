@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+
+    <script>
+
+    function makeTeaAsync(){
+        console.log("Strat Boiling Water...");
+        boilwater().then(() => {
+            console.log("water boiled!");
+            return steepTea();
+        }).then(() =>{
+            console.log("Tea Ready");
+            return addMilk();
+        }).then(() =>{
+            console.log("Tea Complete!");
+        });
+        console.log("Doing other work while waiting..");
+        prepareFnacks();
+    }
+
+    console.log(makeTeaAsync());
+    </script>
+</body>
+</html>
